@@ -23,15 +23,3 @@ export function byDueDate(a: Pick<Task, "dueDate">, b: Pick<Task, "dueDate">) {
   // Trier par échéance, les tâches sans échéance ("9") passent à la fin
   return (a.dueDate ?? "9").localeCompare(b.dueDate ?? "9");
 }
-
-// const priorities = ["URGENT", "HIGH", "MEDIUM", "LOW"];
-//
-// export function byPriority(
-//   a: Pick<Task, "priority" | "dueDate">,
-//   b: Pick<Task, "priority" | "dueDate">,
-// ) {
-//   return (
-//     priorities.indexOf(a.priority) - priorities.indexOf(b.priority) ||
-//     (a.dueDate ?? "9").localeCompare(b.dueDate ?? "9")
-//   );
-// }
