@@ -43,7 +43,7 @@ export async function loginAction(
     String(formData.get("password")),
   );
 
-  if (!response.data) {
+  if (!response.success || !response.data) {
     return { error: response.message };
   }
 
@@ -60,7 +60,7 @@ export async function registerAction(
     String(formData.get("password")),
   );
 
-  if (!response.data) {
+  if (!response.success || !response.data) {
     return { error: response.message };
   }
 
@@ -137,7 +137,7 @@ export async function createProjectAction(
     formData.getAll("contributors").map(String),
   );
 
-  if (!response.data) {
+  if (!response.success || !response.data) {
     return { error: response.message, saved: false, name, description };
   }
 
@@ -156,7 +156,7 @@ export async function updateProjectAction(
 
   const response = await updateProject(id, name, description);
 
-  if (!response.data) {
+  if (!response.success || !response.data) {
     return { error: response.message, saved: false, name, description };
   }
 
@@ -214,7 +214,7 @@ export async function createTaskAction(
 
   const response = await createTask(projectId, fields);
 
-  if (!response.data) {
+  if (!response.success || !response.data) {
     return { ...fields, error: response.message, saved: false };
   }
 
@@ -253,7 +253,7 @@ export async function updateTaskAction(
     fields,
   );
 
-  if (!response.data) {
+  if (!response.success || !response.data) {
     return { ...fields, error: response.message, saved: false };
   }
 
