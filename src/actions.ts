@@ -35,7 +35,7 @@ async function saveToken(token: string) {
 }
 
 export async function loginAction(
-  previousState: { error?: string },
+  previousState: { error?: string; email: string },
   formData: FormData,
 ) {
   const response = await login(
@@ -44,7 +44,7 @@ export async function loginAction(
   );
 
   if (!response.success || !response.data) {
-    return { error: response.message };
+    return { error: response.message, email: String(formData.get("email")) };
   }
 
   await saveToken(response.data.token);
@@ -52,7 +52,7 @@ export async function loginAction(
 }
 
 export async function registerAction(
-  previousState: { error?: string },
+  previousState: { error?: string; email: string },
   formData: FormData,
 ) {
   const response = await register(
@@ -61,7 +61,7 @@ export async function registerAction(
   );
 
   if (!response.success || !response.data) {
-    return { error: response.message };
+    return { error: response.message, email: String(formData.get("email")) };
   }
 
   await saveToken(response.data.token);

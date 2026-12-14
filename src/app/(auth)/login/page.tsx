@@ -8,6 +8,7 @@ import { loginAction } from "@/actions";
 export default function LoginPage() {
   const [state, formAction, isPending] = useActionState(loginAction, {
     error: "",
+    email: "",
   });
 
   return (
@@ -29,6 +30,7 @@ export default function LoginPage() {
               name="email"
               type="email"
               autoComplete="email"
+              defaultValue={state.email}
               required
               className="border-grey-200 rounded-sm border bg-white px-[17px] py-[19px] text-base"
             />

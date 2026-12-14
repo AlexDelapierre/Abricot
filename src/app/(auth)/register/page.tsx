@@ -8,6 +8,7 @@ import { registerAction } from "@/actions";
 export default function RegisterPage() {
   const [state, formAction, isPending] = useActionState(registerAction, {
     error: "",
+    email: "",
   });
 
   return (
@@ -29,6 +30,7 @@ export default function RegisterPage() {
               name="email"
               type="email"
               autoComplete="email"
+              defaultValue={state.email}
               required
               className="border-grey-200 rounded-sm border bg-white px-[17px] py-[19px] text-base"
             />
