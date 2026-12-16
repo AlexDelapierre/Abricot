@@ -17,7 +17,7 @@ export default function AiModal({ projectId }: { projectId: string }) {
   // Cacher les anciennes tâches pendant une nouvelle génération
   const hasTasks = tasks.length > 0 && !isGenerating;
 
-  function generateTasks(formData: FormData) {
+  function submitPrompt(formData: FormData) {
     startGenerating(async () => {
       const result = await generateTasksAction(
         projectId,
@@ -221,7 +221,7 @@ export default function AiModal({ projectId }: { projectId: string }) {
           )}
 
           <form
-            action={generateTasks}
+            action={submitPrompt}
             className={`mt-auto pt-6 ${
               hasTasks
                 ? "border-grey-200 -mx-6 border-t px-6 md:-mx-[73px] md:px-[73px]"
