@@ -18,18 +18,18 @@ export default async function ProjectPage({
   const query = String(filters.q ?? "");
 
   // Charger le projet, ses tâches et le profil en même temps
-  const [response, tasksResponse, profile] = await Promise.all([
+  const [projectResponse, tasksResponse, profileResponse] = await Promise.all([
     getProject(projectId),
     getTasks(projectId),
     getProfile(),
   ]);
 
-  if (!response.data || !profile.data) {
+  if (!projectResponse.data || !profileResponse.data) {
     redirect("/projects");
   }
 
-  const { project } = response.data;
-  const currentUser = profile.data.user;
+  const { project } = projectResponse.data;
+  const currentUser = profileResponse.data.user;
   const team = [project.owner, ...project.members.map((member) => member.user)];
   // Appliquer le filtre de statut puis la recherche dans le titre et la description
   const tasks = (tasksResponse.data?.tasks ?? [])
