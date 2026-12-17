@@ -28,7 +28,9 @@ import type { GeneratedTask, ProjectFormState, TaskFormState } from "@/types";
 async function saveToken(token: string) {
   (await cookies()).set("token", token, {
     httpOnly: true,
+    // Envoyé en HTTPS seulement en production (en local on est en HTTP)
     secure: process.env.NODE_ENV === "production",
+    // Pas envoyé depuis un autre site, pour limiter les attaques CSRF
     sameSite: "lax",
     maxAge: 60 * 60 * 24 * 7,
   });
