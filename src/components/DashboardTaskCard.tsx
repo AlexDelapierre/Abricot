@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { AssignedTask } from "@/types";
 import { statuses } from "@/utils";
 
-export default function TaskCard({
+export default function DashboardTaskCard({
   task,
   kanban,
 }: {

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getAssignedTasks, getProfile } from "@/api";
 import ProjectModal from "@/components/ProjectModal";
-import TaskCard from "@/components/TaskCard";
+import DashboardTaskCard from "@/components/DashboardTaskCard";
 import { byDueDate } from "@/utils";
 
 const tabs = [
@@ -147,7 +147,7 @@ export default async function DashboardPage({
               <ul className="mt-12 flex flex-col gap-[18px]">
                 {visibleTasks.map((task) => (
                   <li key={task.id}>
-                    <TaskCard task={task} />
+                    <DashboardTaskCard task={task} />
                   </li>
                 ))}
               </ul>
@@ -182,7 +182,7 @@ export default async function DashboardPage({
                   <ul className="mt-10 flex flex-col gap-[18px]">
                     {columnTasks.map((task) => (
                       <li key={task.id}>
-                        <TaskCard task={task} kanban />
+                        <DashboardTaskCard task={task} kanban />
                       </li>
                     ))}
                   </ul>
